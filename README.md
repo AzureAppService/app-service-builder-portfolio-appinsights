@@ -69,16 +69,15 @@ The new Application Insights resource accepts Microsoft Entra-authenticated inge
 
 ## 4. Verify telemetry and clean up
 
-Use the hosted URL to visit the homepage and one case study, signing in if required. Use only synthetic traffic for this test. Then open the dedicated **Log Analytics workspace** in the Azure portal, select **Logs**, and run:
+Use the hosted URL to visit the homepage and one case study, signing in if required. Use only synthetic traffic for this test. Then open the dedicated **Log Analytics workspace** in the Azure portal, select **Logs**, set the time range to the last 30 minutes, and run:
 
 ```kusto
 AppRequests
-| where TimeGenerated > ago(30m)
-| where Name in ("GET /", "GET /projects/:id") and ResultCode == "200"
 | project TimeGenerated, Name, ResultCode, Success, DurationMs, OperationId
 | order by TimeGenerated desc
+| take 50
 ```
 
-Look for a successful row for each visit at the time you made it. Ingestion can take a few minutes. If neither appears, check that the active version includes the named connection, that the selected principal has **Monitoring Metrics Publisher** on the Application Insights resource, and that you're querying its linked workspace. Don't enable key-based ingestion to troubleshoot identity errors.
+Look for `GET /` and `GET /projects/:id`, each with `ResultCode` 200 and `Success` true, at the time you made the visits. Ingestion can take a few minutes. If neither appears, check that the active version includes the named connection, that the selected principal has **Monitoring Metrics Publisher** on the Application Insights resource, and that you're querying its linked workspace. Don't enable key-based ingestion to troubleshoot identity errors.
 
 Telemetry records request duration, status, and fixed route labels for homepage and project GETs, not raw project URLs, query strings, visitor identifiers, assets, or health probes. The workspace above has 30-day retention and a 0.1 GB/day cap, which can overshoot; review [Azure Monitor pricing](https://azure.microsoft.com/pricing/details/monitor/). To stop exporting, remove the named connection and redeploy. When finished, review the resource group and delete only your dedicated test app and monitoring resources; do not delete a shared workspace or a resource group containing unrelated resources.
