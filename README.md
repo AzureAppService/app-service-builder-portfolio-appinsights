@@ -23,9 +23,11 @@ Open the URL printed by Astro. To exercise the production server without telemet
 
 ## 1. Deploy the portfolio
 
-Use an Azure development/test subscription with permission to create Builder apps in [West US 2](https://builder.appservice.azure.com/docs/resources/regions/). Commit and push your changes to your fork, keeping `builder.yaml` and `package-lock.json` at its root. Follow the [Builder Portal quickstart](https://builder.appservice.azure.com/docs/quickstarts/portal/) to deploy your fork and branch; grant the Builder GitHub App access when prompted. Alternatively, [deploy a source ZIP](https://builder.appservice.azure.com/docs/guides/deploy-zip-source/) with `builder.yaml` at its root and no `.env*`, `node_modules/`, `.astro/`, or `dist/`.
+Use an Azure development/test subscription with permission to create Builder apps in [West US 2](https://builder.appservice.azure.com/docs/resources/regions/). Commit and push your changes to your fork, keeping `builder.yaml` and `package-lock.json` at its root. Follow the [Builder Portal quickstart](https://builder.appservice.azure.com/docs/quickstarts/portal/) to deploy your fork and branch; grant the Builder GitHub App access when prompted.
 
 After the deployment succeeds, use **Browse** in the app's Overview and open a case study. The site works without the optional steps below, and `/health` should return `OK` to an authorized visitor.
+
+For local source, follow the [Builder CLI ZIP walkthrough](https://builder.appservice.azure.com/docs/guides/deploy-zip-source/). Put `builder.yaml` at the ZIP root and exclude `.env*`, `node_modules/`, `.astro/`, and `dist/`. In `builder app deploy`, pass both `--source-archive` for the ZIP and `--manifest` for the separate `builder.yaml`, which must match the archived file byte for byte. ZIP-only requests aren't ready in the shared preview.
 
 ## 2. Create monitoring resources and grant access
 
