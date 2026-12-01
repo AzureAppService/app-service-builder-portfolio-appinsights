@@ -1,0 +1,11 @@
+components:
+  - name: web
+    role: web
+    platform: nodejs
+    platformVersion: "24"
+    build: npm ci --include=dev && npm run build && npm prune --omit=dev && cp -R dist server node_modules package.json "$DESTINATION_DIR/"
+    path: /
+    run:
+      start: node server/index.js
+      port: 8080
+      healthCheckPath: /health

@@ -1,0 +1,45 @@
+---
+interface Props {
+  variant: 'index' | 'field' | 'type';
+}
+const { variant } = Astro.props;
+---
+
+<div class:list={['art', `art--${variant}`]} aria-hidden="true">
+  {variant === 'index' && (
+    <svg viewBox="0 0 360 224" fill="none">
+      <rect x="57" y="34" width="246" height="156" rx="7" fill="#222c26"/>
+      <path d="M58 57h244M109 58v130" stroke="#516257"/>
+      <circle cx="69" cy="46" r="2" fill="#b7cd9e"/><circle cx="77" cy="46" r="2" fill="#819777"/><circle cx="85" cy="46" r="2" fill="#516257"/>
+      <path d="M70 73h25m-25 12h16M70 97h19m-19 12h14" stroke="#819777"/>
+      <circle cx="207" cy="123" r="48" stroke="#91ac79"/>
+      <circle cx="207" cy="123" r="34" stroke="#91ac79"/>
+      <ellipse cx="207" cy="123" rx="63" ry="19" transform="rotate(-27 207 123)" stroke="#b7cd9e"/>
+      <circle cx="249" cy="93" r="5" fill="#d9eaad"/><circle cx="188" cy="143" r="3" fill="#d9eaad"/>
+      <path d="M120 169h28m-28 7h17m138-6h14" stroke="#819777"/>
+    </svg>
+  )}
+  {variant === 'field' && (
+    <svg viewBox="0 0 360 224" fill="none">
+      <path d="M58 172c41-3 44-50 86-47s51 58 99 40 30-58 78-64m-288 54c61 9 61-52 111-47s47 54 94 43 23-61 93-71m-310 58c58 4 65-48 109-49 61-2 64 58 106 47s35-71 101-75M18 115c42 2 72-40 106-45 63-8 76 56 113 49s35-68 100-77" stroke="#a49e73" stroke-width="1.3"/>
+      <g transform="rotate(9 180 109)">
+        <rect x="130" y="33" width="107" height="157" rx="4" fill="#a16f45"/>
+        <rect x="124" y="29" width="106" height="155" rx="4" fill="#fbf4d8"/>
+        <path d="M138 30v153" stroke="#d0bc92"/>
+        <text x="150" y="66" fill="#524332" font-size="12" font-family="Georgia, serif">FIELD</text>
+        <text x="150" y="82" fill="#524332" font-size="12" font-family="Georgia, serif">NOTES</text>
+        <path d="M150 140c13-21 25-16 37-30m-34 40c14-8 28-8 44-30m-36 35c12-1 20-6 28-15" stroke="#816649"/>
+        <circle cx="194" cy="106" r="3" fill="#a16f45"/>
+      </g>
+    </svg>
+  )}
+  {variant === 'type' && (
+    <svg viewBox="0 0 360 224" fill="none">
+      <path d="M22 22h316v180H22z" stroke="#ba8268"/>
+      <path d="M94 167c-25-38 3-81 28-63-7-32 31-52 48-23 13-27 53-32 62 2 40-20 65 21 41 48 22 17-5 47-31 45H122c-11 0-22-3-28-9Z" fill="#f3bd83"/>
+      <text x="180" y="119" text-anchor="middle" fill="#62362b" font-size="31" font-weight="bold" font-family="Georgia, serif">Common</text>
+      <text x="180" y="149" text-anchor="middle" fill="#62362b" font-size="31" font-weight="bold" font-family="Georgia, serif">Ground</text>
+      <path d="M45 47h20m-10-10v20m241 114h20m-10-10v20" stroke="#f3bd83" stroke-width="2"/>
+    </svg>
+  )}
+</div>

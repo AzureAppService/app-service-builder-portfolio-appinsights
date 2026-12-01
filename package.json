@@ -1,0 +1,26 @@
+{
+  "name": "portfolio-connected",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": "^24.0.0" },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "start": "node server/index.js",
+    "lint": "astro check",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@azure/identity": "^4.14.1",
+    "@azure/monitor-opentelemetry-exporter": "1.0.0-beta.32",
+    "@opentelemetry/api": "~1.9.0",
+    "@opentelemetry/sdk-trace-node": "^2.12.0",
+    "sirv": "^3.0.2"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.9",
+    "astro": "^6.4.8",
+    "typescript": "~5.9.3"
+  }
+}

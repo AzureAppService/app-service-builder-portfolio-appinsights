@@ -1,0 +1,30 @@
+---
+import profile from '../profile.json';
+import '../styles/site.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const { title, description = profile.intro } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="icon" href="/mark.svg" type="image/svg+xml" />
+    <title>{title ? `${title} — ${profile.name}` : `${profile.name} — Portfolio`}</title>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="wrapper header">
+      <a class="brand" href="/"><span class="monogram" aria-hidden="true">{profile.initials}</span>{profile.name}</a>
+      <nav aria-label="Main"><a href="/#work">Work</a><a href="/#about">About</a><a href="/#contact">Contact</a></nav>
+    </header>
+    <main id="main" class="wrapper"><slot /></main>
+    <footer class="wrapper footer"><span>© {profile.name}</span><a href="#main">Back to top ↑</a></footer>
+  </body>
+</html>
