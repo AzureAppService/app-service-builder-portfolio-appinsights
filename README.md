@@ -2,8 +2,6 @@
 
 A portfolio starter with a project grid, separate Markdown case studies, an About section, and a direct email link. Astro prebuilds the pages; a small Node server serves them and can report page requests to Application Insights. The site works without that connection.
 
-[View the hosted demo](https://starter-portfolio-insights-66155405.app.westus2.builderapps.dev).
-
 ## Run locally
 
 Clone your fork (or this repository) and run these commands from the repository root with Node.js 24 and npm:
